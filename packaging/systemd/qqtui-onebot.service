@@ -1,0 +1,15 @@
+[Unit]
+Description=OneBot v11 gateway for qqtui native QQ host
+After=qqtui-host.service
+Requires=qqtui-host.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/qqtui-onebot run
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+UMask=0077
+
+[Install]
+WantedBy=default.target
